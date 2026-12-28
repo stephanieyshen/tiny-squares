@@ -1,5 +1,6 @@
 import * as db from './db.js';
 import { h, go } from './ui.js';
+import { sortable } from './sortable.js';
 
 const MAX_EDGE = 1440; // photos are stored downscaled so many fit on the device
 
@@ -41,6 +42,7 @@ export async function renderAlbums() {
   const section = (title, kind) => {
     const mine = albums.filter((a) => a.kind === kind);
     const grid = h('div', { class: 'grid cards' }, mine.map(albumCard));
+    sortable(grid, (ids) => db.saveOrder(ids.map((id) => mine.find((a) => a.id === id))));
     const add = h('button', {
       class: 'small',
       onclick: async () => {
@@ -68,6 +70,8 @@ export async function renderAlbum(id) {
   if (!album) return h('p', { class: 'muted' }, 'Album not found.');
 
   const grid = h('div', { class: 'grid photos' });
+  // Drag photos to reorder; the first one is the album cover.
+  sortable(grid, async (ids) => { album.photoIds = ids; await db.putAlbum(album); });
   const count = h('span', { class: 'muted' });
   const status = h('span', { class: 'muted' });
 

@@ -117,3 +117,15 @@ dialog.lightbox .row { justify-content: space-between; margin-bottom: 0; }
 }
 #tabs button { border: 0; background: none; color: var(--muted); padding: 8px 18px; }
 #tabs button.on { color: var(--text); font-weight: 600; background: var(--tile); }
+
+/* feed preview */
+.feed-wrap { max-width: 480px; margin: 0 auto; }
+.grid.feed { gap: 2px; }
+.tile { aspect-ratio: 3 / 4; border-radius: 0; }
+.tile-name { position: absolute; inset: 0; display: grid; place-items: center; padding: 6px; text-align: center; font-size: 13px; color: var(--muted); }
+.badge { position: absolute; top: 6px; right: 6px; font-size: 11px; font-weight: 600; color: #fff; background: rgba(0, 0, 0, 0.55); border-radius: 8px; padding: 1px 6px; }
+
+/* drag to reorder */
+.sortable > * { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.sortable > .dragging { opacity: 0.25; }
+.ghost { pointer-events: none; z-index: 10; opacity: 0.95; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); }

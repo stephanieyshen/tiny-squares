@@ -1,8 +1,10 @@
 import { renderAlbums, renderAlbum } from './albums.js';
+import { renderFeed } from './feed.js';
 
 const routes = {
   albums: renderAlbums,
   album: renderAlbum,
+  feed: renderFeed,
 };
 
 const view = document.getElementById('view');
