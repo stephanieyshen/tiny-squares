@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>tests</title>
+<link rel="stylesheet" href="../style.css">
+<pre id="out">running</pre>
+<main id="view"></main>
+<script type="module">
+// Open this page from a local server (python3 -m http.server) to run the checks.
+const out = document.getElementById('out');
+const lines = [];
+let failed = 0;
+const ok = (cond, msg) => { lines.push(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if (!cond) failed++; };
+window.ok = ok;
+window.view = document.getElementById('view');
+
+try {
+  await new Promise((res) => { const r = indexedDB.deleteDatabase('tiny-squares'); r.onsuccess = r.onerror = r.onblocked = res; });
+  const tests = ['./albums.test.js'];
+  for (const t of tests) await (await import(t)).default();
+} catch (e) {
+  failed++;
+  lines.push('ERROR ' + (e.stack || e));
+}
+lines.push(failed ? `${failed} FAILED` : 'ALL PASSED');
+out.textContent = lines.join('\n');
+fetch('/report', { method: 'POST', body: out.textContent }).catch(() => {});
+</script>
