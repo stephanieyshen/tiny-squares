@@ -75,7 +75,7 @@ input.title {
 input.title:focus { outline: none; border-bottom-color: var(--line); }
 .back { color: var(--muted); }
 
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 .grid.photos { gap: 3px; }
 
 .card { display: block; min-width: 0; }
@@ -129,3 +129,11 @@ dialog.lightbox .row { justify-content: space-between; margin-bottom: 0; }
 .sortable > * { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .sortable > .dragging { opacity: 0.25; }
 .ghost { pointer-events: none; z-index: 10; opacity: 0.95; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); }
+
+/* followers */
+details.list { border-top: 1px solid var(--line); padding: 12px 0; }
+details.list summary { font-weight: 600; cursor: pointer; }
+details.list ul { list-style: none; padding: 0; margin: 8px 0 0; }
+details.list li { padding: 7px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+details.list ol { padding-left: 20px; }
+details.list ol li { border: 0; padding: 3px 0; }
