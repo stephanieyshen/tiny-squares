@@ -14,6 +14,8 @@ window.ok = ok;
 window.view = document.getElementById('view');
 
 try {
+  // The tests wipe the app's stored data, so never run them on the hosted site.
+  if (!['localhost', '127.0.0.1'].includes(location.hostname)) throw new Error('Tests only run on localhost.');
   await new Promise((res) => { const r = indexedDB.deleteDatabase('tiny-squares'); r.onsuccess = r.onerror = r.onblocked = res; });
   const tests = ['./albums.test.js', './feed.test.js', './followers.test.js'];
   for (const t of tests) await (await import(t)).default();

@@ -34,4 +34,4 @@ Instagram feed planner. Static web app, no build step, no server, no accounts.
 - Clearing the browser's site data deletes the albums.
 
 ## Tests
-- Serve the folder and open `test/test.html`. It wipes the app's stored data on that address first.
+- Serve the folder locally and open `test/test.html`. It wipes the app's stored data on that address first, and refuses to run anywhere but localhost.
